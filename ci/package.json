@@ -1,0 +1,9 @@
+{
+  "name": "wnp-lumiaplugin-ci",
+  "private": true,
+  "description": "Build and validation tools for CI; not shipped in the plugin",
+  "devDependencies": {
+    "lumia-plugin": "1.0.0",
+    "terser": "5.51.4"
+  }
+}

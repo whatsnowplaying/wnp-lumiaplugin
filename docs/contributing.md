@@ -31,19 +31,20 @@ for the full field list.
 
 ## Local validation and build
 
-These require Node.js and the [Lumia Plugin SDK](https://github.com/lumiastream/Plugin-SDK).
+These require Node.js. The build tools are pinned in `ci/package.json`; the audit script comes from the
+[Lumia Plugin SDK](https://github.com/lumiastream/Plugin-SDK), which CI checks out at the commit pinned in
+the workflows.
 
 ```bash
-# clone the SDK alongside this repo
+npm ci --prefix ci
 git clone https://github.com/lumiastream/Plugin-SDK lumia-plugin-sdk
-npm install --prefix lumia-plugin-sdk/cli
 
 # validate manifest and hook coverage
-node lumia-plugin-sdk/cli/scripts/cli.js validate .
+ci/node_modules/.bin/lumia-plugin validate .
 node lumia-plugin-sdk/scripts/plugin-audit.js .
 
 # build the .lumiaplugin archive
-node lumia-plugin-sdk/cli/scripts/cli.js build .
+ci/node_modules/.bin/lumia-plugin build .
 ```
 
 CI runs validate and audit on every push and pull request, and runs build on release tags.
