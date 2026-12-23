@@ -38,13 +38,17 @@ the workflows.
 ```bash
 npm ci --prefix ci
 git clone https://github.com/lumiastream/Plugin-SDK lumia-plugin-sdk
+# then check out the commit CI pins (the Plugin-SDK `ref:` in .github/workflows/ci.yml)
+git -C lumia-plugin-sdk checkout REF_FROM_CI_YML
 
 # validate manifest and hook coverage
 ci/node_modules/.bin/lumia-plugin validate .
 node lumia-plugin-sdk/scripts/plugin-audit.js .
 
-# build the .lumiaplugin archive
-ci/node_modules/.bin/lumia-plugin build .
+# build the .lumiaplugin archive from the shipped files only, as release.yml does
+mkdir -p /tmp/plugin-stage
+cp main.js manifest.json package.json /tmp/plugin-stage/
+ci/node_modules/.bin/lumia-plugin build --dir /tmp/plugin-stage
 ```
 
 CI runs validate and audit on every push and pull request, and runs build on release tags.
