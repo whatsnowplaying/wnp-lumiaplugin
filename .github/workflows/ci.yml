@@ -5,28 +5,36 @@ on:
     branches: ["main"]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: '24'
 
+      # Only for plugin-audit.js, which the npm package does not ship.
       - name: Check out Lumia Plugin SDK
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: lumiastream/Plugin-SDK
+          ref: c8103045b4ec78ea8f613741cbdb1352cee38d3a  # main, 2026-12-16
           path: lumia-plugin-sdk
+          persist-credentials: false
 
-      - name: Install SDK CLI dependencies
-        run: npm install --prefix lumia-plugin-sdk/cli
+      - name: Install build tools
+        run: npm ci --prefix ci
 
       - name: Validate plugin manifest
-        run: node lumia-plugin-sdk/cli/scripts/cli.js validate .
+        run: ci/node_modules/.bin/lumia-plugin validate .
 
       - name: Audit plugin hooks
         run: node lumia-plugin-sdk/scripts/plugin-audit.js .
